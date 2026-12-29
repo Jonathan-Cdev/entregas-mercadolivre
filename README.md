@@ -281,5 +281,3 @@ O app é Streamlit (servidor Python): abre no celular como site e pode ser **adi
 - **1.2.0** (28/12/2026) — Botão Salvar verde e compacto; painel central 'Gravando... aguarde' durante cada gravação; tela de conclusão com horário e rolagem automática ao topo; menu fixo na parte de baixo no celular; proteção contra gravação em dobro no toque duplo; guia de publicação no Streamlit Cloud no README.
 - **1.1.0** (27/12/2026) — Reformulado para o Mercado Livre: cores e topo com logo (arquivo `assets/logo.png`), layout reescrito para celular (lista em cartões, abas enxutas, alvos de toque grandes), histórico de versões dentro do app. Banco inalterado.
 - **1.0.0** (20/12/2026) — Primeira versão (Shopee): registro, consulta, edição e exclusão de carregamentos, dashboard, fechamento mensal em Excel e PDF, ajustes de valor, senha opcional.
-#   e n t r e g a s - m e r c a d o l i v r e  
- 
