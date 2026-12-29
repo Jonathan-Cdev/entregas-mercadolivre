@@ -1,0 +1,14 @@
+# Tema nativo do Streamlit: deve ficar igual às cores de config.TEMA (cores do Mercado Livre).
+[theme]
+base = "light"
+primaryColor = "#3483FA"
+backgroundColor = "#EBEBEB"
+secondaryBackgroundColor = "#F5F5F5"
+textColor = "#333333"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

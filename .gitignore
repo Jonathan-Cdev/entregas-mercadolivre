@@ -1,0 +1,18 @@
+# Segredos (NUNCA subir para o Git)
+.streamlit/secrets.toml
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Bytecode Python
+__pycache__/
+*.py[cod]
+
+# Anotações soltas (evita subir senhas esquecidas em .txt)
+*.txt
+!requirements.txt
+!requirements-dev.txt
+
+# Testes
+.pytest_cache/
