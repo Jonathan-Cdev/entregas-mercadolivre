@@ -26,6 +26,9 @@ APP_SUBTITULO = "Carregamentos, diárias e fechamento do mês"
 # Esquema: 1.X.0 = mudança visível ou funcionalidade nova; 1.X.Y = correção pequena.
 # -----------------------------------------------------------------------------
 HISTORICO = [
+    ("1.2.1", "29/12/2026",
+     "Corrige o topo cortado na versão publicada: o conteúdo agora começa abaixo da barra do Streamlit, "
+     "que fica visível na hospedagem (computador e celular)."),
     ("1.2.0", "28/12/2026",
      "Botão Salvar verde e compacto; painel central 'Gravando... aguarde' durante cada gravação; "
      "tela de conclusão com horário e rolagem automática ao topo; menu fixo na parte de baixo no celular; "

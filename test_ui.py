@@ -136,3 +136,11 @@ def test_menu_inferior_nao_afeta_as_sub_abas():
     assert '@MENU@' not in css
     assert ':not([data-testid="stTabPanel"] *)' in css
     assert "position: fixed" in css and css.count(':not([data-testid="stTabPanel"] *)') >= 4
+
+
+def test_conteudo_comeca_abaixo_da_barra_do_streamlit():
+    """Defeito da v1.2.0 publicada: a barra do Streamlit (60 px = 3,75 rem) cobria o topo da página.
+    Todo padding-top do .block-container (computador e celular) precisa ser maior que a barra."""
+    valores = [float(v) for v in re.findall(r"\.block-container \{[^}]*?padding-top: ([\d.]+)rem", ui._CSS)]
+    assert len(valores) >= 2, "esperava a regra do computador e a do celular"
+    assert all(v >= 3.75 for v in valores), valores

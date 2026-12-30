@@ -56,7 +56,9 @@ _CSS_MODELO = """
 <style>
 html, body, [class*="css"] { font-family: @FONTE@; }
 .stApp { background: @fundo@; }
-.block-container { padding-top: 1rem; padding-bottom: 3rem; max-width: 1100px; }
+/* A barra do Streamlit (stHeader) tem 60 px (3,75 rem) e FLUTUA por cima do conteúdo. Na hospedagem ela fica
+   visível e cobria o topo amarelo; por isso o conteúdo começa depois dela (4,5 rem no computador). */
+.block-container { padding-top: 4.5rem; padding-bottom: 3rem; max-width: 1100px; }
 #MainMenu, footer { visibility: hidden; }
 html, body { overflow-x: hidden; }
 
@@ -165,7 +167,7 @@ button[data-baseweb="tab"], [data-testid="stTab"] { padding: 10px 14px; font-wei
 
 /* ---------- CELULAR ---------- */
 @media (max-width: 640px) {
-  .block-container { padding-left: .6rem; padding-right: .6rem; padding-top: .5rem; }
+  .block-container { padding-left: .6rem; padding-right: .6rem; padding-top: 4rem; }   /* 4 rem > 3,75 rem da barra */
   .topo { padding: 10px 12px; gap: 10px; }
   .topo img { height: 30px; }
   .topo .nome { font-size: 1.02rem; }
