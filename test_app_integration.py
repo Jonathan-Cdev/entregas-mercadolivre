@@ -131,3 +131,17 @@ def test_toque_duplo_nao_grava_duas_vezes(app, banco):
     sem_erros(app)
     assert len(banco.listar_cargas()) == 1                                # não duplicou
     assert any("salvo" in m.value for m in app.markdown)                  # e mostra a tela de conclusão
+
+
+def test_arquivos_do_fechamento_so_sao_gerados_no_clique(app, banco, monkeypatch):
+    """Na v1.2.1 o Excel e o PDF eram gerados a cada execução e o navegador os baixava sozinho ao abrir
+    o app (o Internet Download Manager abria janela). Agora só no clique."""
+    import exportacao as ex
+    chamadas = []
+    monkeypatch.setattr(ex, "gerar_excel", lambda *a, **k: chamadas.append("xlsx") or b"x")
+    monkeypatch.setattr(ex, "gerar_pdf", lambda *a, **k: chamadas.append("pdf") or b"x")
+    banco.inserir_carga(cfg.hoje(), "Diurno", 50, 100.0)
+    app.run()
+    sem_erros(app)
+    assert chamadas == [], "abrir o app não pode gerar arquivo nenhum"
+    assert len(app.get("download_button")) == 2        # os dois botões continuam lá

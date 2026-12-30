@@ -7,9 +7,9 @@
 
 | Item | Valor |
 |---|---|
-| Versão do sistema | **1.2.1** (29/12/2026) |
+| Versão do sistema | **1.2.2** (29/12/2026) |
 | O que é | App web, **feito primeiro para celular**, para um entregador autônomo do Mercado Livre registrar cada carregamento, consultar/editar/excluir, ver o painel e fechar o mês (Excel e PDF) |
-| Stack | Python 3.12 · Streamlit (>= 1.50) · PostgreSQL (qualquer um; usado: Supabase, *Session pooler*) · pandas · plotly · openpyxl · reportlab |
+| Stack | Python 3.12 · Streamlit (>= 1.52) · PostgreSQL (qualquer um; usado: Supabase, *Session pooler*) · pandas · plotly · openpyxl · reportlab |
 | Usuário | **Uma única pessoa** (sem `usuario_id` nas tabelas). Senha opcional via `APP_SENHA` |
 | Entrada | `app.py` → `streamlit run app.py` |
 | Identidade visual | Cores do Mercado Livre (amarelo `#FFE600`, azul `#3483FA`/`#2D3277`, verde `#00A650`). **A logo é o arquivo oficial que o usuário coloca em `assets/logo.png`** (seção 5) |
@@ -194,7 +194,8 @@ Regras que o código garante (todas em `ui.py` e `app.py`):
 7. **Nada pode causar rolagem lateral da página** (`overflow-x: hidden` + elementos com `min-width: 0`).
 8. **Feedback de gravação:** `with gravando():` escurece a tela e mostra um painel central "Gravando… aguarde" (fica visível em qualquer rolagem e bloqueia toques repetidos). Ao terminar, `notificar_ok` recarrega e mostra a **tela de conclusão** (selo verde, o que foi feito, horário de Brasília) e **rola a página até o topo** (no celular o usuário estava embaixo, no botão). Não há aviso flutuante (cobria o título no celular).
 9. **Folga no topo:** a barra do Streamlit (`stHeader`, 60 px) flutua sobre o conteúdo e, **na hospedagem**, fica visível (localmente é transparente e não se nota). Por isso `.block-container` tem `padding-top` de pelo menos 3,75 rem (4,5 rem no computador, 4 rem no celular). Foi o defeito da v1.2.0 publicada: título da faixa amarela cortado.
-10. **Toque duplo:** o botão verde fica apagado e sem toque enquanto o app processa (CSS no atributo `data-test-script-state="running"`), e o banco reconhece um carregamento idêntico gravado há < 20 s (`db.carga_recente_igual`) e **não grava outro**. Motivo: com o banco lento, o segundo toque interrompia a primeira execução *depois* que ela já tinha gravado, e a segunda gravava de novo (2 registros, reproduzido em teste com banco 3 s mais lento).
+10. **Downloads sob demanda:** `st.download_button` recebe uma **função** em `data` e `on_click="ignore"` (Streamlit >= 1.52). Passar os bytes prontos faz o navegador **baixar os arquivos sozinho ao abrir a página** (viu-se `GET /media/...pdf` sem clique) e gera Excel+PDF a cada interação do app, mesmo em outra aba (`st.tabs` executa todas as abas). Gerenciadores de download (IDM) abriam janela por isso. Se o IDM ainda abrir ao CLICAR em baixar, é a captura normal dele: exclua `localhost` e `*.streamlit.app` nas opções do IDM.
+11. **Toque duplo:** o botão verde fica apagado e sem toque enquanto o app processa (CSS no atributo `data-test-script-state="running"`), e o banco reconhece um carregamento idêntico gravado há < 20 s (`db.carga_recente_igual`) e **não grava outro**. Motivo: com o banco lento, o segundo toque interrompia a primeira execução *depois* que ela já tinha gravado, e a segunda gravava de novo (2 registros, reproduzido em teste com banco 3 s mais lento).
 
 **Como foi verificado (v1.1.0):** Chromium headless com Playwright, viewport 390×844 (celular) e 1280×800 (computador), as 5 abas com 70 registros de exemplo; **rolagem lateral = 0 px em todas**; capturas revisadas. **Não foi verificado em aparelho físico nem em Safari.** Para repetir: suba o app, entre (com senha, se houver) e use `page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")` em cada aba.
 
@@ -279,6 +280,7 @@ O app é Streamlit (servidor Python): abre no celular como site e pode ser **adi
 
 **Toda mudança sobe a versão.** Esquema: `1.X.0` = mudança visível ou funcionalidade nova; `1.X.Y` = correção pequena. Passos: (1) acrescente a linha **no topo** de `config.HISTORICO`; (2) copie o mesmo texto para a lista abaixo; (3) `pytest`. O topo de `HISTORICO` define `config.VERSAO`, mostrada no topo do app e em Ajustes → Sobre.
 
+- **1.2.2** (29/12/2026) — Excel e PDF do fechamento agora só são gerados e baixados quando você clica no botão: o app não baixa mais arquivos sozinho ao abrir (isso acionava o Internet Download Manager) e deixa de gastar processamento e dados do celular. Requer Streamlit 1.52 ou mais novo.
 - **1.2.1** (29/12/2026) — Corrige o topo cortado na versão publicada: o conteúdo agora começa abaixo da barra do Streamlit, que fica visível na hospedagem (computador e celular).
 - **1.2.0** (28/12/2026) — Botão Salvar verde e compacto; painel central 'Gravando... aguarde' durante cada gravação; tela de conclusão com horário e rolagem automática ao topo; menu fixo na parte de baixo no celular; proteção contra gravação em dobro no toque duplo; guia de publicação no Streamlit Cloud no README.
 - **1.1.0** (27/12/2026) — Reformulado para o Mercado Livre: cores e topo com logo (arquivo `assets/logo.png`), layout reescrito para celular (lista em cartões, abas enxutas, alvos de toque grandes), histórico de versões dentro do app. Banco inalterado.

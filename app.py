@@ -482,6 +482,15 @@ def aba_historico() -> None:
 # =============================================================================
 # ABA: FECHAMENTO MENSAL
 # =============================================================================
+def _gerar_arquivo(nome: str, gerar) -> bytes:
+    """Gera um arquivo de exportação no momento do clique; se falhar, registra o detalhe no log e repassa o erro."""
+    try:
+        return gerar()
+    except Exception:
+        logger.exception("Falha ao gerar o %s do fechamento", nome)
+        raise
+
+
 def aba_fechamento() -> None:
     if DF.empty:
         return vazio()
@@ -503,20 +512,21 @@ def aba_fechamento() -> None:
     ui.painel("Exportar", "Arquivos prontos para guardar ou enviar.")
     with ui.linha_compacta("export"):
         b1, b2 = st.columns(2)
-    try:
-        b1.download_button("⬇️ Baixar Excel", data=ex.gerar_excel(dfm, res, titulo),
-                           file_name=f"fechamento_{mes}.xlsx", width="stretch", key="dl_excel",
-                           mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-    except Exception:
-        logger.exception("Falha ao gerar o Excel")
-        b1.warning("Não foi possível gerar o Excel agora.")
-    try:
-        b2.download_button("⬇️ Baixar PDF", data=ex.gerar_pdf(dfm, res, titulo),
-                           file_name=f"fechamento_{mes}.pdf", mime="application/pdf",
-                           width="stretch", key="dl_pdf")
-    except Exception:
-        logger.exception("Falha ao gerar o PDF")
-        b2.warning("Não foi possível gerar o PDF agora.")
+    # Os arquivos só são GERADOS e baixados quando o usuário CLICA: `data` recebe uma FUNÇÃO (Streamlit >= 1.52)
+    # e on_click="ignore" evita recarregar a página. Na v1.2.1 o Excel e o PDF eram gerados a cada interação
+    # (em qualquer aba) e o navegador os baixava sozinho ao abrir o app, o que acionava programas como o
+    # Internet Download Manager e gastava processamento e dados do celular.
+    def _excel() -> bytes:
+        return _gerar_arquivo("Excel", lambda: ex.gerar_excel(dfm, res, titulo))
+
+    def _pdf() -> bytes:
+        return _gerar_arquivo("PDF", lambda: ex.gerar_pdf(dfm, res, titulo))
+
+    b1.download_button("⬇️ Baixar Excel", data=_excel, file_name=f"fechamento_{mes}.xlsx", width="stretch",
+                       key="dl_excel", on_click="ignore",
+                       mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    b2.download_button("⬇️ Baixar PDF", data=_pdf, file_name=f"fechamento_{mes}.pdf", width="stretch",
+                       key="dl_pdf", on_click="ignore", mime="application/pdf")
 
     ui.painel("Por turno")
     pt = an.por_turno(dfm)

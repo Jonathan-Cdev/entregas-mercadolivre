@@ -26,6 +26,10 @@ APP_SUBTITULO = "Carregamentos, diárias e fechamento do mês"
 # Esquema: 1.X.0 = mudança visível ou funcionalidade nova; 1.X.Y = correção pequena.
 # -----------------------------------------------------------------------------
 HISTORICO = [
+    ("1.2.2", "29/12/2026",
+     "Excel e PDF do fechamento agora só são gerados e baixados quando você clica no botão: "
+     "o app não baixa mais arquivos sozinho ao abrir (isso acionava o Internet Download Manager) "
+     "e deixa de gastar processamento e dados do celular. Requer Streamlit 1.52 ou mais novo."),
     ("1.2.1", "29/12/2026",
      "Corrige o topo cortado na versão publicada: o conteúdo agora começa abaixo da barra do Streamlit, "
      "que fica visível na hospedagem (computador e celular)."),
