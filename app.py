@@ -64,7 +64,10 @@ def exigir_senha() -> None:
         return
     ui.aplicar_estilo()
     ui.topo()
-    digitada = st.text_input("Senha de acesso", type="password", key="senha_digitada")
+    # autocomplete="current-password": avisa o navegador que é uma senha JÁ EXISTENTE. Sem isso o Streamlit
+    # usa "new-password" e o Edge/Chrome oferecem "usar senha forte sugerida" a cada abertura.
+    digitada = st.text_input("Senha de acesso", type="password", key="senha_digitada",
+                             autocomplete="current-password")
     if st.button("Entrar", type="primary", width="stretch", key="entrar"):
         if hmac.compare_digest(str(digitada).encode(), str(senha).encode()):
             st.session_state["autenticado"] = True

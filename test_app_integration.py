@@ -102,6 +102,8 @@ def test_senha_protege_o_app(app, banco):
     app.secrets["APP_SENHA"] = "segredo"
     app.run()
     assert len(app.tabs) == 0 and app.text_input(key="senha_digitada")
+    # o navegador deve tratar como senha EXISTENTE (senão sugere "senha forte nova" toda vez)
+    assert app.text_input(key="senha_digitada").proto.autocomplete == "current-password"
     app.text_input(key="senha_digitada").set_value("errada")
     app.button(key="entrar").click().run()
     assert app.error and len(app.tabs) == 0

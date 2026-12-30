@@ -7,7 +7,7 @@
 
 | Item | Valor |
 |---|---|
-| Versão do sistema | **1.2.2** (29/12/2026) |
+| Versão do sistema | **1.2.3** (29/12/2026) |
 | O que é | App web, **feito primeiro para celular**, para um entregador autônomo do Mercado Livre registrar cada carregamento, consultar/editar/excluir, ver o painel e fechar o mês (Excel e PDF) |
 | Stack | Python 3.12 · Streamlit (>= 1.52) · PostgreSQL (qualquer um; usado: Supabase, *Session pooler*) · pandas · plotly · openpyxl · reportlab |
 | Usuário | **Uma única pessoa** (sem `usuario_id` nas tabelas). Senha opcional via `APP_SENHA` |
@@ -220,6 +220,7 @@ Regras que o código garante (todas em `ui.py` e `app.py`):
 ## 11. Segurança
 
 - Segredos só em `st.secrets` (`.streamlit/secrets.toml` está no `.gitignore`).
+- O campo de senha usa `autocomplete="current-password"` (o padrão do Streamlit para `type="password"` é `new-password`, que faz o navegador oferecer "senha forte sugerida" a cada abertura). Com isso o Edge/Chrome oferecem salvar e preencher a senha: só aceite em aparelho pessoal.
 - `APP_SENHA`: portão simples (comparação em tempo constante), **sem limite de tentativas e sem expiração**. Suficiente para uso pessoal; não é autenticação de verdade.
 - Sem `usuario_id`: para vários usuários, acrescente `usuario_id` às tabelas e filtre toda consulta.
 - Mensagens de erro ao usuário nunca incluem senha ou host.
@@ -280,6 +281,7 @@ O app é Streamlit (servidor Python): abre no celular como site e pode ser **adi
 
 **Toda mudança sobe a versão.** Esquema: `1.X.0` = mudança visível ou funcionalidade nova; `1.X.Y` = correção pequena. Passos: (1) acrescente a linha **no topo** de `config.HISTORICO`; (2) copie o mesmo texto para a lista abaixo; (3) `pytest`. O topo de `HISTORICO` define `config.VERSAO`, mostrada no topo do app e em Ajustes → Sobre.
 
+- **1.2.3** (29/12/2026) — Tela de senha: o campo agora é marcado como senha já existente (current-password), então o navegador deixa de sugerir uma 'senha forte nova' a cada abertura e passa a oferecer salvar e preencher a sua senha.
 - **1.2.2** (29/12/2026) — Excel e PDF do fechamento agora só são gerados e baixados quando você clica no botão: o app não baixa mais arquivos sozinho ao abrir (isso acionava o Internet Download Manager) e deixa de gastar processamento e dados do celular. Requer Streamlit 1.52 ou mais novo.
 - **1.2.1** (29/12/2026) — Corrige o topo cortado na versão publicada: o conteúdo agora começa abaixo da barra do Streamlit, que fica visível na hospedagem (computador e celular).
 - **1.2.0** (28/12/2026) — Botão Salvar verde e compacto; painel central 'Gravando... aguarde' durante cada gravação; tela de conclusão com horário e rolagem automática ao topo; menu fixo na parte de baixo no celular; proteção contra gravação em dobro no toque duplo; guia de publicação no Streamlit Cloud no README.

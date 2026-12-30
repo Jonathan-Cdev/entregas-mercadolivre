@@ -26,6 +26,9 @@ APP_SUBTITULO = "Carregamentos, diárias e fechamento do mês"
 # Esquema: 1.X.0 = mudança visível ou funcionalidade nova; 1.X.Y = correção pequena.
 # -----------------------------------------------------------------------------
 HISTORICO = [
+    ("1.2.3", "29/12/2026",
+     "Tela de senha: o campo agora é marcado como senha já existente (current-password), então o navegador "
+     "deixa de sugerir uma 'senha forte nova' a cada abertura e passa a oferecer salvar e preencher a sua senha."),
     ("1.2.2", "29/12/2026",
      "Excel e PDF do fechamento agora só são gerados e baixados quando você clica no botão: "
      "o app não baixa mais arquivos sozinho ao abrir (isso acionava o Internet Download Manager) "
